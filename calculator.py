@@ -1,67 +1,66 @@
-# calculator.py
 from catalog_data import CATALOG, CMH_TO_CFM, PA_TO_MMWC
 
 
-def evaluate_fans(selected_series: str, target_flow: float, target_sp: float, is_imperial: bool):
-    """
-    Calculates exact maximum static pressure (mm WC & Pa) at the user's inserted flow rate
-    across all models (or a specific series) WITHOUT any dB(A) filtering.
-    """
-    if selected_series == "All Product Series":
-        series_items = CATALOG.items()
-    else:
-        series_items = [(selected_series, CATALOG[selected_series])]
+def calc_point_metrics(info: dict, target_cfm: float):
+    max_free_cfm = info["free_air_cmh"] * CMH_TO_CFM
+    max_mmwc = info["max_pa"] * PA_TO_MMWC
 
-    valid_matches = []
-    all_capable_models = []
+    if target_cfm > max_free_cfm:
+        return None, None
 
-    for series_name, models_dict in series_items:
-        for model, info in models_dict.items():
-            for speed_name, (max_cmh, max_pa, rpm, _db_a) in info["speeds"].items():
-                max_q = max_cmh * CMH_TO_CFM if is_imperial else float(max_cmh)
-                max_p = max_pa * PA_TO_MMWC if is_imperial else float(max_pa)
+    load_ratio = target_cfm / max_free_cfm
+    static_mmwc = max_mmwc * (1 - load_ratio ** 2)
+    effective_db = info["db"] - (1 - load_ratio) * 3.5
 
-                # Only evaluate fans capable of delivering the requested airflow
-                if target_flow <= max_q:
-                    # Parabolic fan curve approximation: P = P_max * (1 - (Q / Q_max)^2)
-                    ratio_sq = (target_flow / max_q) ** 2
-                    avail_p = max_p * (1 - ratio_sq)
-                    avail_pa_raw = max_pa * (1 - ratio_sq)
-                    avail_mmwc_raw = avail_pa_raw * PA_TO_MMWC
+    return round(static_mmwc, 2), round(effective_db, 1)
 
-                    meets_req = avail_p >= target_sp
 
-                    row = {
-                        "Series": series_name,
-                        "Model Number": model,
-                        "Speed": speed_name,
-                        "RPM": rpm,
-                        "Max Static @ Inserted Flow (mm WC)": round(avail_mmwc_raw, 2),
-                        "Max Static @ Inserted Flow (Pa)": round(avail_pa_raw, 1),
-                        "Free Air Max (CFM)": round(max_cmh * CMH_TO_CFM, 0),
-                        "Free Air Max (m³/h)": max_cmh,
-                        "Power": info["power"],
-                        "Phase": info["phase"],
-                        "Duct / Outlet": info["duct"],
-                        "Meets Static Req?": "✅ Yes" if meets_req else "❌ Low Static",
-                        "avail_p": avail_p,
-                        "max_q": max_q,
-                        "max_p": max_p,
-                    }
-                    all_capable_models.append(row)
+def get_models_for_cfm(target_cfm: float, selected_series: str = "All Series"):
+    eligible_models = list()
+    all_table_rows = list()
 
-                    if meets_req:
-                        # Best Efficiency Point (BEP) ~ 58% of free-air flow
-                        optimal_q = max_q * 0.58
-                        bep_distance = abs(target_flow - optimal_q)
-                        row_match = row.copy()
-                        row_match["score"] = bep_distance
-                        valid_matches.append(row_match)
+    for series_name, models in CATALOG.items():
+        if selected_series != "All Series" and series_name != selected_series:
+            continue
 
-    # Sort valid matches by Best Efficiency Point proximity
-    valid_matches.sort(key=lambda x: x["score"])
+        for model_name, info in models.items():
+            static_mmwc, eff_db = calc_point_metrics(info, target_cfm)
+            max_free_cfm = round(info["free_air_cmh"] * CMH_TO_CFM, 0)
+            max_static_mmwc = round(info["max_pa"] * PA_TO_MMWC, 2)
 
-    # Sort all capable models by highest available static pressure at the inserted flow
-    all_capable_models.sort(key=lambda x: x["Max Static @ Inserted Flow (mm WC)"], reverse=True)
+            in_working_range = (info["min_cfm"] <= target_cfm <= info["max_cfm"])
+            can_deliver = (target_cfm <= max_free_cfm)
 
-    return valid_matches, all_capable_models
+            if in_working_range:
+                status = "✅ Optimal Range"
+            elif can_deliver:
+                status = "⚠️ Usable (Off-Peak)"
+            else:
+                status = "❌ Undersized"
+
+            row = {
+                "Series": series_name,
+                "Model": model_name,
+                "Working CFM Range": f"{info['min_cfm']} - {info['max_cfm']}",
+                "Min CFM": info["min_cfm"],
+                "Max Working CFM": info["max_cfm"],
+                "Max Static Range (mm WC)": info["sp_range_mmwc"],
+                "Peak Static @ Shutoff (mm WC)": max_static_mmwc,
+                f"Static @ {int(target_cfm)} CFM (mm WC)": static_mmwc if static_mmwc is not None else 0.0,
+                f"Noise @ {int(target_cfm)} CFM dB(A)": eff_db if eff_db is not None else 0.0,
+                "Catalog Noise dB(A)": info["db"],
+                "RPM": info["rpm"],
+                "Power": info["power"],
+                "Duct Size": info["duct"],
+                "Status": status,
+                "max_cfm_sort": info["max_cfm"],
+                "free_air_cfm": max_free_cfm,
+            }
+            all_table_rows.append(row)
+
+            if target_cfm <= info["max_cfm"]:
+                eligible_models.append(row)
+
+    eligible_models.sort(key=lambda x: (x["max_cfm_sort"], x["free_air_cfm"]))
+
+    return eligible_models, all_table_rows
