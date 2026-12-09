@@ -279,8 +279,6 @@ KRUGER_CATALOG = {
     },
 }
 import numpy as np
-from catalog_astberg import ASTBERG_CATALOG
-from catalog_kruger import KRUGER_CATALOG
 
 CMH_TO_CFM = 1 / 1.69901
 PA_TO_MMWC = 1 / 9.80665
@@ -354,8 +352,6 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
-
-from calculator import CATALOG, CMH_TO_CFM, PA_TO_MMWC, get_models_for_cfm
 
 st.set_page_config(page_title="HVAC Fan Selection Manual", page_icon="🌀", layout="wide")
 
