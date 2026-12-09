@@ -1,177 +1,73 @@
-# catalog_data.py
-
 CMH_TO_CFM = 1 / 1.69901
 PA_TO_MMWC = 1 / 9.80665
 
 CATALOG = {
-    "KRUGER CCE Series (Cabinet Inline)": {
-        "CCE 140 4P-1 1SY": {
-            "speeds": {"High Speed": (641, 157, 1450, 61)},
-            "power": "112 W", "phase": "1Ph / 220V / 50Hz", "duct": "198 x 111 mm (Outlet)"
-        },
-        "CCE 160 4P-1 1SY": {
-            "speeds": {"High Speed": (914, 258, 1400, 52)},
-            "power": "148 W", "phase": "1Ph / 220V / 50Hz", "duct": "204 x 204 mm (Outlet)"
-        },
-        "CCE 7-7 4P-1 1SY": {
-            "speeds": {"High Speed": (1577, 318, 1300, 52)},
-            "power": "255 W", "phase": "1Ph / 220V / 50Hz", "duct": "263 x 232 mm (Outlet)"
-        },
-        "CCE 8-8 4P-1 1SY": {
-            "speeds": {"High Speed": (1613, 437, 1300, 50)},
-            "power": "328 W", "phase": "1Ph / 220V / 50Hz", "duct": "291 x 260 mm (Outlet)"
-        },
-        "CCE 9-7T 4P-1 3SY": {
-            "speeds": {
-                "High Speed": (1879, 513, 1200, 51),
-                "Mid Speed":  (1620, 470, 1150, 50),
-                "Low Speed":  (1350, 440, 1100, 48)
-            },
-            "power": "560/500/430 W", "phase": "1Ph / 220V / 50Hz", "duct": "236 x 266 mm (Outlet)"
-        },
-        "CCE 9-7 4P-1 3SY": {
-            "speeds": {
-                "High Speed": (2084, 568, 1200, 47),
-                "Mid Speed":  (1800, 515, 1150, 46),
-                "Low Speed":  (1550, 460, 1100, 45)
-            },
-            "power": "590/500/430 W", "phase": "1Ph / 220V / 50Hz", "duct": "236 x 266 mm (Outlet)"
-        },
-        "CCE 9-9T 4P-1 3SY": {
-            "speeds": {
-                "High Speed": (2426, 556, 1300, 56),
-                "Mid Speed":  (1850, 520, 1100, 52),
-                "Low Speed":  (1400, 480, 800, 48)
-            },
-            "power": "780/520/360 W", "phase": "1Ph / 220V / 50Hz", "duct": "302 x 266 mm (Outlet)"
-        },
-        "CCE 9-9 4P-1 3SY": {
-            "speeds": {
-                "High Speed": (2574, 522, 1300, 51),
-                "Mid Speed":  (1950, 495, 1100, 48),
-                "Low Speed":  (1450, 460, 800, 45)
-            },
-            "power": "800/520/360 W", "phase": "1Ph / 220V / 50Hz", "duct": "302 x 266 mm (Outlet)"
-        },
-        "CCE 10-8 4P-1 3SY": {
-            "speeds": {
-                "High Speed": (3639, 740, 1300, 59),
-                "Mid Speed":  (3200, 680, 1250, 57),
-                "Low Speed":  (2850, 610, 1150, 55)
-            },
-            "power": "1370/1120/940 W", "phase": "1Ph / 220V / 50Hz", "duct": "269 x 293 mm (Outlet)"
-        },
-        "CCE 10-10 4P-1 3SY": {
-            "speeds": {
-                "High Speed": (3857, 752, 1300, 59),
-                "Mid Speed":  (3450, 685, 1250, 57),
-                "Low Speed":  (3000, 615, 1150, 55)
-            },
-            "power": "1420/1100/950 W", "phase": "1Ph / 220V / 50Hz", "duct": "335 x 293 mm (Outlet)"
-        },
-        "CCE 12-9 6P-1 3SY": {
-            "speeds": {
-                "High Speed": (4547, 427, 940, 59),
-                "Mid Speed":  (3000, 395, 820, 55),
-                "Low Speed":  (2200, 355, 620, 51)
-            },
-            "power": "1150/700/450 W", "phase": "1Ph / 220V / 50Hz", "duct": "313 x 345 mm (Outlet)"
-        },
-        "CCE 12-12 6P-1 3SY": {
-            "speeds": {
-                "High Speed": (5200, 455, 940, 62),
-                "Mid Speed":  (3400, 420, 820, 58),
-                "Low Speed":  (2400, 375, 620, 54)
-            },
-            "power": "1220/700/450 W", "phase": "1Ph / 220V / 50Hz", "duct": "399 x 345 mm (Outlet)"
-        },
-        "CCE 15-11 6P-3 1S (50Hz)": {
-            "speeds": {"High Speed": (9770, 570, 950, 65)},
-            "power": "3563 W", "phase": "3Ph / 380V / 50Hz", "duct": "377 x 408 mm (Outlet)"
-        },
-        "CCE 15-15 6P-3 1S (50Hz)": {
-            "speeds": {"High Speed": (11490, 577, 950, 68)},
-            "power": "3987 W", "phase": "3Ph / 380V / 50Hz", "duct": "475 x 408 mm (Outlet)"
-        },
-        "CCE 18-13 6P-3 1S (50Hz)": {
-            "speeds": {"High Speed": (16463, 710, 960, 71)},
-            "power": "7953 W", "phase": "3Ph / 380V / 50Hz", "duct": "434 x 482 mm (Outlet)"
-        },
-        "CCE 18-18 6P-3 1S (50Hz)": {
-            "speeds": {"High Speed": (18645, 745, 960, 71)},
-            "power": "8511 W", "phase": "3Ph / 380V / 50Hz", "duct": "561 x 482 mm (Outlet)"
-        },
+    "ASTBERG - Ceiling Mounted Cassette (APT Series)": {
+        "APT10-21S": {"min_cfm": 30, "max_cfm": 60, "free_air_cmh": 150, "max_pa": 100, "sp_range_mmwc": "8 - 6", "rpm": 1350, "db": 33, "power": "25 W", "duct": "4 inch (100 mm)"},
+        "APT10-24SL": {"min_cfm": 45, "max_cfm": 90, "free_air_cmh": 200, "max_pa": 110, "sp_range_mmwc": "9 - 6", "rpm": 1400, "db": 35, "power": "30 W", "duct": "4 inch (100 mm)"},
+        "APT15-27SL": {"min_cfm": 55, "max_cfm": 120, "free_air_cmh": 300, "max_pa": 120, "sp_range_mmwc": "10 - 5", "rpm": 1400, "db": 33, "power": "45 W", "duct": "6 inch (150 mm)"},
+        "ASL-1005 (With LED)": {"min_cfm": 50, "max_cfm": 118, "free_air_cmh": 200, "max_pa": 140, "sp_range_mmwc": "14 - 4", "rpm": 1400, "db": 33, "power": "30 W + 15 W LED", "duct": "4 inch (100 mm)"},
     },
-    "ASTBERG Ceiling Cassette / Mounted Fans": {
-        "ASP-1001 (Ceiling Heavy Duty)": {
-            "speeds": {"High Speed": (170, 120, 1400, 32)},
-            "power": "25 W", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        },
-        "ASP-1002 (Ceiling Heavy Duty)": {
-            "speeds": {"High Speed": (200, 150, 1450, 32)},
-            "power": "28 W", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        },
-        "ASP-1010 (Ceiling Heavy Duty)": {
-            "speeds": {"High Speed": (200, 170, 1500, 31)},
-            "power": "30 W", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        },
-        "ASE-1003 (Ceiling Heavy Duty)": {
-            "speeds": {"High Speed": (200, 150, 1450, 29)},
-            "power": "26 W", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        },
-        "ASE-1501 / 1502 (Ceiling Heavy Duty)": {
-            "speeds": {"High Speed": (270, 170, 1450, 34)},
-            "power": "45 W", "phase": "1Ph / 220V / 50Hz", "duct": "6 inch (150 mm)"
-        },
-        "ASE-1503 (Ceiling Heavy Duty)": {
-            "speeds": {"High Speed": (300, 180, 1500, 34)},
-            "power": "48 W", "phase": "1Ph / 220V / 50Hz", "duct": "6 inch (150 mm)"
-        },
-        "ASP-5050 (Multi-Point Ceiling Cassette)": {
-            "speeds": {"High Speed": (200, 170, 1500, 31)},
-            "power": "30 W", "phase": "1Ph / 220V / 50Hz", "duct": "100 mm Main + 75 mm Aux"
-        },
-        "APT10-21S (Ceiling Cassette)": {
-            "speeds": {"High Speed": (150, 100, 1350, 33)},
-            "power": "25 W", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        },
-        "APT10-24SL (Ceiling Cassette)": {
-            "speeds": {"High Speed": (200, 110, 1400, 35)},
-            "power": "30 W", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        },
-        "APT15-27SL (Ceiling Cassette)": {
-            "speeds": {"High Speed": (300, 120, 1400, 33)},
-            "power": "45 W", "phase": "1Ph / 220V / 50Hz", "duct": "6 inch (150 mm)"
-        },
-        "ASL-1005 (Ceiling Cassette + LED)": {
-            "speeds": {"High Speed": (200, 140, 1400, 33)},
-            "power": "30 W Fan + 15 W LED", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        }
+    "ASTBERG - Mixed Flow Inline Duct Fan (AF Series)": {
+        "AF-100 / AF-100P": {"min_cfm": 30, "max_cfm": 80, "free_air_cmh": 198, "max_pa": 156, "sp_range_mmwc": "11 - 8", "rpm": 2200, "db": 31, "power": "26 W", "duct": "4 inch (100 mm)"},
+        "AF-125 / AF-125P": {"min_cfm": 40, "max_cfm": 120, "free_air_cmh": 284, "max_pa": 159, "sp_range_mmwc": "12 - 7", "rpm": 2250, "db": 31, "power": "33 W", "duct": "5 inch (125 mm)"},
+        "AF-150 / AF-150P": {"min_cfm": 80, "max_cfm": 240, "free_air_cmh": 530, "max_pa": 300, "sp_range_mmwc": "17 - 8", "rpm": 2550, "db": 33, "power": "54 W", "duct": "6 inch (150 mm)"},
+        "AF-200 / AF-200P": {"min_cfm": 100, "max_cfm": 400, "free_air_cmh": 840, "max_pa": 352, "sp_range_mmwc": "25 - 10", "rpm": 2450, "db": 63, "power": "128 W", "duct": "8 inch (200 mm)"},
+        "AF-250 / AF-250P": {"min_cfm": 170, "max_cfm": 680, "free_air_cmh": 1405, "max_pa": 488, "sp_range_mmwc": "40 - 20", "rpm": 2450, "db": 66, "power": "225 W", "duct": "10 inch (250 mm)"},
+        "AF-315 / AF-315P": {"min_cfm": 260, "max_cfm": 910, "free_air_cmh": 2206, "max_pa": 693, "sp_range_mmwc": "25 - 18", "rpm": 2350, "db": 69, "power": "390 W", "duct": "12 inch (315 mm)"},
     },
-    "ASTBERG AF Series (Mixed Flow Inline)": {
-        "AF-100": {
-            "speeds": {"High Speed": (198, 156, 2200, 31), "Low Speed": (165, 130, 1850, 26)},
-            "power": "26/23 W", "phase": "1Ph / 220V / 50Hz", "duct": "4 inch (100 mm)"
-        },
-        "AF-125": {
-            "speeds": {"High Speed": (284, 159, 2250, 31), "Low Speed": (248, 132, 1850, 26)},
-            "power": "33/28 W", "phase": "1Ph / 220V / 50Hz", "duct": "5 inch (125 mm)"
-        },
-        "AF-150": {
-            "speeds": {"High Speed": (530, 300, 2550, 33), "Low Speed": (410, 240, 1850, 29)},
-            "power": "54/44 W", "phase": "1Ph / 220V / 50Hz", "duct": "6 inch (150 mm)"
-        },
-        "AF-200": {
-            "speeds": {"High Speed": (840, 352, 2450, 63), "Low Speed": (690, 274, 1950, 55)},
-            "power": "128/123 W", "phase": "1Ph / 220V / 50Hz", "duct": "8 inch (200 mm)"
-        },
-        "AF-250": {
-            "speeds": {"High Speed": (1405, 488, 2450, 66), "Low Speed": (1064, 381, 1850, 58)},
-            "power": "225/165 W", "phase": "1Ph / 220V / 50Hz", "duct": "10 inch (250 mm)"
-        },
-        "AF-315": {
-            "speeds": {"High Speed": (2206, 693, 2350, 69), "Low Speed": (1750, 547, 1650, 61)},
-            "power": "390/275 W", "phase": "1Ph / 220V / 50Hz", "duct": "12 inch (315 mm)"
-        }
-    }
+    "ASTBERG - Mixed Flow EC Motor (AEC Series)": {
+        "AEC-150": {"min_cfm": 115, "max_cfm": 250, "free_air_cmh": 530, "max_pa": 350, "sp_range_mmwc": "30 - 10", "rpm": 2550, "db": 45, "power": "50 W", "duct": "6 inch (150 mm)"},
+        "AEC-160": {"min_cfm": 175, "max_cfm": 410, "free_air_cmh": 798, "max_pa": 542, "sp_range_mmwc": "50 - 20", "rpm": 4330, "db": 52, "power": "77 W", "duct": "6.3 inch (160 mm)"},
+        "AEC-200": {"min_cfm": 300, "max_cfm": 650, "free_air_cmh": 1292, "max_pa": 485, "sp_range_mmwc": "45 - 15", "rpm": 3550, "db": 56, "power": "110 W", "duct": "8 inch (200 mm)"},
+    },
+    "ASTBERG - Circular Inline Duct Fan (AEE Series)": {
+        "AEE-100G": {"min_cfm": 60, "max_cfm": 125, "free_air_cmh": 290, "max_pa": 290, "sp_range_mmwc": "25 - 10", "rpm": 2500, "db": 48, "power": "85 W", "duct": "4 inch (100 mm)"},
+        "AEE-125G": {"min_cfm": 90, "max_cfm": 165, "free_air_cmh": 370, "max_pa": 350, "sp_range_mmwc": "30 - 8", "rpm": 2500, "db": 49, "power": "75 W", "duct": "5 inch (125 mm)"},
+        "AEE-150G": {"min_cfm": 135, "max_cfm": 350, "free_air_cmh": 740, "max_pa": 325, "sp_range_mmwc": "30 - 8", "rpm": 2500, "db": 49, "power": "89 W", "duct": "6 inch (150 mm)"},
+        "AEE-200G": {"min_cfm": 175, "max_cfm": 470, "free_air_cmh": 1020, "max_pa": 520, "sp_range_mmwc": "42 - 10", "rpm": 2500, "db": 52, "power": "127 W", "duct": "8 inch (200 mm)"},
+        "AEE-250G": {"min_cfm": 115, "max_cfm": 530, "free_air_cmh": 1050, "max_pa": 550, "sp_range_mmwc": "50 - 15", "rpm": 2500, "db": 52, "power": "168 W", "duct": "10 inch (250 mm)"},
+        "AEE-315G": {"min_cfm": 235, "max_cfm": 825, "free_air_cmh": 1600, "max_pa": 650, "sp_range_mmwc": "55 - 20", "rpm": 2500, "db": 54, "power": "223 W", "duct": "12 inch (315 mm)"},
+        "AEE-400G": {"min_cfm": 440, "max_cfm": 1300, "free_air_cmh": 2500, "max_pa": 325, "sp_range_mmwc": "30 - 15", "rpm": 1580, "db": 55, "power": "168 W", "duct": "16 inch (400 mm)"},
+    },
+    "KRUGER - Inline Direct Driven Cabinet Fan (CCD / CCE Series)": {
+        "CCD / CCE 140": {"min_cfm": 145, "max_cfm": 235, "free_air_cmh": 641, "max_pa": 157, "sp_range_mmwc": "10 - 6", "rpm": 1450, "db": 61, "power": "112 W", "duct": "198 x 111 mm"},
+        "CCD / CCE 160": {"min_cfm": 115, "max_cfm": 365, "free_air_cmh": 914, "max_pa": 258, "sp_range_mmwc": "15 - 8", "rpm": 1400, "db": 52, "power": "148 W", "duct": "204 x 204 mm"},
+        "CCD / CCE 7-7": {"min_cfm": 300, "max_cfm": 825, "free_air_cmh": 1577, "max_pa": 318, "sp_range_mmwc": "20 - 8", "rpm": 1300, "db": 52, "power": "255 W", "duct": "263 x 232 mm"},
+        "CCD / CCE 8-8": {"min_cfm": 380, "max_cfm": 880, "free_air_cmh": 1613, "max_pa": 437, "sp_range_mmwc": "25 - 15", "rpm": 1300, "db": 50, "power": "328 W", "duct": "291 x 260 mm"},
+        "CCD / CCE 9-7T": {"min_cfm": 440, "max_cfm": 1030, "free_air_cmh": 1879, "max_pa": 513, "sp_range_mmwc": "35 - 15", "rpm": 1200, "db": 51, "power": "560 W", "duct": "236 x 266 mm"},
+        "CCD / CCE 9-7": {"min_cfm": 500, "max_cfm": 1090, "free_air_cmh": 2084, "max_pa": 568, "sp_range_mmwc": "35 - 20", "rpm": 1200, "db": 47, "power": "590 W", "duct": "236 x 266 mm"},
+        "CCD / CCE 9-9T": {"min_cfm": 300, "max_cfm": 1325, "free_air_cmh": 2426, "max_pa": 556, "sp_range_mmwc": "40 - 15", "rpm": 1300, "db": 56, "power": "780 W", "duct": "302 x 266 mm"},
+        "CCD / CCE 9-9": {"min_cfm": 300, "max_cfm": 1420, "free_air_cmh": 2574, "max_pa": 522, "sp_range_mmwc": "40 - 12", "rpm": 1300, "db": 51, "power": "800 W", "duct": "302 x 266 mm"},
+        "CCD / CCE 10-8": {"min_cfm": 300, "max_cfm": 1900, "free_air_cmh": 3639, "max_pa": 740, "sp_range_mmwc": "55 - 30", "rpm": 1300, "db": 59, "power": "1370 W", "duct": "269 x 293 mm"},
+        "CCD / CCE 10-10": {"min_cfm": 300, "max_cfm": 2060, "free_air_cmh": 3857, "max_pa": 752, "sp_range_mmwc": "60 - 25", "rpm": 1300, "db": 59, "power": "1420 W", "duct": "335 x 293 mm"},
+        "CCD / CCE 12-9": {"min_cfm": 300, "max_cfm": 2650, "free_air_cmh": 4547, "max_pa": 427, "sp_range_mmwc": "50 - 15", "rpm": 940, "db": 59, "power": "1150 W", "duct": "313 x 345 mm"},
+        "CCD / CCE 12-12": {"min_cfm": 300, "max_cfm": 2825, "free_air_cmh": 5200, "max_pa": 455, "sp_range_mmwc": "35 - 10", "rpm": 940, "db": 62, "power": "1220 W", "duct": "399 x 345 mm"},
+        "CCE 15-11 (3Ph)": {"min_cfm": 2000, "max_cfm": 5750, "free_air_cmh": 9770, "max_pa": 570, "sp_range_mmwc": "55 - 15", "rpm": 950, "db": 65, "power": "3563 W", "duct": "377 x 408 mm"},
+        "CCE 15-15 (3Ph)": {"min_cfm": 2500, "max_cfm": 6760, "free_air_cmh": 11490, "max_pa": 577, "sp_range_mmwc": "55 - 15", "rpm": 950, "db": 68, "power": "3987 W", "duct": "475 x 408 mm"},
+        "CCE 18-13 (3Ph)": {"min_cfm": 4000, "max_cfm": 9690, "free_air_cmh": 16463, "max_pa": 710, "sp_range_mmwc": "70 - 20", "rpm": 960, "db": 71, "power": "7953 W", "duct": "434 x 482 mm"},
+        "CCE 18-18 (3Ph)": {"min_cfm": 4500, "max_cfm": 10970, "free_air_cmh": 18645, "max_pa": 745, "sp_range_mmwc": "72 - 20", "rpm": 960, "db": 71, "power": "8511 W", "duct": "561 x 482 mm"},
+    },
+    "KRUGER - Inline Centrifugal Duct Fan (TSK II Series)": {
+        "TSK II 100L": {"min_cfm": 70, "max_cfm": 115, "free_air_cmh": 265, "max_pa": 330, "sp_range_mmwc": "20 - 10", "rpm": 2500, "db": 52, "power": "73 W", "duct": "4 inch (100 mm)"},
+        "TSK II 125L": {"min_cfm": 70, "max_cfm": 165, "free_air_cmh": 395, "max_pa": 330, "sp_range_mmwc": "25 - 10", "rpm": 2450, "db": 51, "power": "75 W", "duct": "5 inch (125 mm)"},
+        "TSK II 160L": {"min_cfm": 95, "max_cfm": 330, "free_air_cmh": 726, "max_pa": 410, "sp_range_mmwc": "35 - 10", "rpm": 2650, "db": 59, "power": "121 W", "duct": "6.3 inch (160 mm)"},
+        "TSK II 200L": {"min_cfm": 70, "max_cfm": 425, "free_air_cmh": 950, "max_pa": 495, "sp_range_mmwc": "45 - 15", "rpm": 2500, "db": 57, "power": "141 W", "duct": "8 inch (200 mm)"},
+        "TSK II 250L": {"min_cfm": 115, "max_cfm": 470, "free_air_cmh": 1020, "max_pa": 500, "sp_range_mmwc": "45 - 18", "rpm": 2600, "db": 59, "power": "140 W", "duct": "10 inch (250 mm)"},
+        "TSK II 315L": {"min_cfm": 115, "max_cfm": 800, "free_air_cmh": 1609, "max_pa": 745, "sp_range_mmwc": "65 - 15", "rpm": 2600, "db": 60, "power": "300 W", "duct": "12.5 inch (315 mm)"},
+    },
+    "KRUGER - Ceiling Mounted Cassette (KCE Series)": {
+        "KCE 100X": {"min_cfm": 15, "max_cfm": 30, "free_air_cmh": 73, "max_pa": 36, "sp_range_mmwc": "3 - 2", "rpm": 1275, "db": 39, "power": "21 W", "duct": "80 mm"},
+        "KCE 120X": {"min_cfm": 25, "max_cfm": 55, "free_air_cmh": 128, "max_pa": 48, "sp_range_mmwc": "4 - 2", "rpm": 1175, "db": 42, "power": "25 W", "duct": "100 mm"},
+        "KCE 160X": {"min_cfm": 35, "max_cfm": 80, "free_air_cmh": 174, "max_pa": 105, "sp_range_mmwc": "9 - 4", "rpm": 1045, "db": 47, "power": "28 W", "duct": "100 mm"},
+        "KCE 250X": {"min_cfm": 50, "max_cfm": 115, "free_air_cmh": 257, "max_pa": 116, "sp_range_mmwc": "8 - 4", "rpm": 890, "db": 42, "power": "35 W", "duct": "148 mm"},
+        "KCE 300M": {"min_cfm": 60, "max_cfm": 140, "free_air_cmh": 327, "max_pa": 103, "sp_range_mmwc": "9 - 5", "rpm": 900, "db": 45, "power": "35 W", "duct": "145 mm"},
+        "KCE 400M": {"min_cfm": 60, "max_cfm": 175, "free_air_cmh": 445, "max_pa": 163, "sp_range_mmwc": "15 - 8", "rpm": 935, "db": 47, "power": "48 W", "duct": "145 mm"},
+        "KCE 600M": {"min_cfm": 150, "max_cfm": 235, "free_air_cmh": 585, "max_pa": 211, "sp_range_mmwc": "18 - 8", "rpm": 890, "db": 48, "power": "95 W", "duct": "145 mm"},
+    },
+    "KRUGER - Wall Mounted Toilet Exhaust (DWA Series)": {
+        "DWA 100": {"min_cfm": 25, "max_cfm": 40, "free_air_cmh": 95, "max_pa": 45, "sp_range_mmwc": "2", "rpm": 2500, "db": 40, "power": "13 W", "duct": "100 mm"},
+        "DWA 200": {"min_cfm": 60, "max_cfm": 90, "free_air_cmh": 185, "max_pa": 48, "sp_range_mmwc": "3 - 2", "rpm": 2500, "db": 45, "power": "20 W", "duct": "125 mm"},
+        "DWA 300": {"min_cfm": 55, "max_cfm": 115, "free_air_cmh": 280, "max_pa": 72, "sp_range_mmwc": "5 - 3", "rpm": 2200, "db": 47, "power": "35 W", "duct": "160 mm"},
+    },
 }
