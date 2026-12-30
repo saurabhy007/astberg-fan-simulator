@@ -1,8 +1,41 @@
-import base64
+import streamlit.components.v1 as components
 
-def svg_to_img_tag(svg_str: str, width_px: int = 160) -> str:
-    b64 = base64.b64encode(svg_str.encode("utf-8")).decode("utf-8")
-    return f'<img src="data:image/svg+xml;base64,{b64}" width="{width_px}" style="display:block; margin:auto;"/>'
+def render_svg(svg_str: str, height_px: int = 185):
+    """Renders crisp inline SVG with smooth entrance & hover zoom transitions."""
+    html_code = f"""
+    <style>
+      @keyframes popIn {{
+        0% {{ opacity: 0; transform: scale(0.9) translateY(10px); }}
+        100% {{ opacity: 1; transform: scale(1) translateY(0); }}
+      }}
+      .svg-stage {{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        border-radius: 10px;
+        box-sizing: border-box;
+        padding: 6px;
+        animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      }}
+      .svg-stage:hover {{
+        transform: scale(1.04) translateY(-2px);
+        box-shadow: 0 10px 22px rgba(2, 132, 199, 0.22);
+      }}
+      .svg-stage svg {{
+        max-width: 100%;
+        max-height: 100%;
+        height: auto;
+      }}
+    </style>
+    <div class="svg-stage">
+        {svg_str}
+    </div>
+    """
+    components.html(html_code, height=height_px)
 
 def get_fan_photo_cutout_svg(photo_type: str, brand: str = "KRUGER") -> str:
     """Returns a clean isolated product photo-style cutout SVG for each fan category."""
